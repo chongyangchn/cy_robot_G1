@@ -1,0 +1,35 @@
+
+# ============================================================
+# Unitree G1 行走控制 - 训练配置
+# ============================================================
+
+# 环境参数
+env:
+  frame_skip: 10            # MuJoCo 子步数
+  episode_length: 1000      # 每个 episode 最大步数
+  action_scale: 0.18        # 动作缩放系数
+  target_height: 0.79       # 目标站立高度 (m)
+  command_x: 0.25           # 目标前进速度 (m/s)
+  randomize_commands: true  # 是否随机化速度指令
+  command_x_range: [0.10, 0.45]  # 速度随机范围
+  gait_period: 0.80         # 步态周期 (s)
+
+# PPO 超参数
+ppo:
+  total_timesteps: 10_000_000  # 总训练步数
+  num_envs: 8                  # 并行环境数
+  rollout_steps: 2048          # 每次收集多少步
+  minibatch_size: 512          # mini-batch 大小
+  update_epochs: 5             # 每次更新轮数
+  gamma: 0.99                  # 折扣因子
+  gae_lambda: 0.95             # GAE 参数
+  learning_rate: 3.0e-4        # 学习率
+  clip_coef: 0.20              # PPO clip 系数
+  value_clip_coef: 0.20        # Value clip 系数
+  entropy_coef: 0.005          # 熵奖励系数
+  value_coef: 0.50             # Value loss 系数
+  max_grad_norm: 0.50          # 梯度裁剪
+  target_kl: 0.03              # 提前停止 KL 阈值
+  hidden_size: 256             # 网络隐藏层大小
+  save_interval: 10            # 每 N 次更新保存一次
+  seed: 42                     # 随机种子
