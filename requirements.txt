@@ -1,7 +1,8 @@
-
-mujoco>=3.0
+﻿mujoco>=3.0
 torch>=2.0
 numpy
 imageio
 imageio-ffmpeg
 pyyaml
+gymnasium>=0.29
+stable-baselines3>=2.0
